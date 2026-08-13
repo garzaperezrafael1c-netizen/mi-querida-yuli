@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Querida Yuli 💜</title>
+  <!-- Fuente Moderna de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 15px;
+      overflow-x: hidden;
+      /* Fondo con degradado morado fluido */
+      background: linear-gradient(135deg, #2e0854 0%, #7e22ce 50%, #c084fc 100%);
+      background-size: 200% 200%;
+      animation: gradientBG 12s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Tarjeta Efecto Cristal (Glassmorphism) */
+    .card {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 { 
+      color: #581c87; 
+      font-size: 2.1em; 
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px; 
+    }
+    
+    /* Contador Estilo Badge Moderno */
+    .timer-box {
+      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+      border: 1px solid #e9d5ff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    }
+    .timer-title {
+      font-size: 0.75em;
+      color: #7e22ce;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+    .timer-digits {
+      font-size: 1.15em;
+      font-weight: 800;
+      color: #4c1d95;
+      margin-top: 4px;
+    }
+
+    /* Galería de Fotos Modernas */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .gallery-img-wrapper {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(88, 28, 135, 0.15);
+      transition: transform 0.3s ease;
+    }
+    .gallery-img-wrapper:hover {
+      transform: scale(1.03) rotate(1deg);
+    }
+    .gallery img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Mensaje Estilo Carta Elegante */
+    p.message {
+      font-size: 1.02em;
+      line-height: 1.75;
+      color: #3b0764;
+      font-weight: 500;
+      margin: 24px 0;
+      text-align: left;
+      white-space: pre-line;
+      background: rgba(250, 245, 255, 0.7);
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid #f3e8ff;
+      position: relative;
+    }
+
+    /* Secciones Interactivas */
+    .interactive-container {
+      background: #ffffff;
+      padding: 22px 18px;
+      border-radius: 22px;
+      margin-top: 25px;
+      box-shadow: 0 10px 25px rgba(126, 34, 206, 0.08);
+      border: 1px solid #f3e8ff;
+      text-align: left;
+    }
+    .section-title {
+      font-weight: 700;
+      color: #581c87;
+      margin-bottom: 6px;
+      font-size: 1.05em;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .section-subtitle {
+      font-size: 0.85em;
+      color: #7e22ce;
+      text-align: center;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    /* Estilos de los Cupones (Checkboxes) */
+    .coupon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .coupon-item {
+      display: flex;
+      align-items: center;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .coupon-item:hover {
+      border-color: #c084fc;
+      background: #f3e8ff;
+    }
+    .coupon-item input {
+      display: none;
+    }
+    .custom-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #a855f7;
+      border-radius: 6px;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      background: white;
+      flex-shrink: 0;
+    }
+    .coupon-item input:checked + .custom-checkbox {
+      background: #7e22ce;
+      border-color: #7e22ce;
+    }
+    .coupon-item input:checked + .custom-checkbox::after {
+      content: '✓';
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .coupon-text {
+      font-size: 0.92em;
+      font-weight: 600;
+      color: #4c1d95;
+    }
+
+    /* Encuesta Botones */
+    .poll-btn {
+      width: 100%;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      padding: 14px 16px;
+      margin: 9px 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: inherit;
+      color: #4c1d95;
+      font-size: 0.95em;
+      text-align: left;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .poll-btn:active, .poll-btn:hover {
+      background: #7e22ce;
+      color: #ffffff;
+      border-color: #7e22ce;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(126, 34, 206, 0.25);
+    }
+    
+    /* Respuesta Final y WhatsApp */
+    .final-box {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 0.5s ease;
+      text-align: center;
+    }
+    .final-message {
+      padding: 16px;
+      background: linear-gradient(135deg, #7e22ce 0%, #6b21a8 100%);
+      color: white;
+      font-weight: 700;
+      border-radius: 14px;
+      font-size: 1.05em;
+      box-shadow: 0 8px 20px rgba(126, 34, 206, 0.3);
+    }
+    .ws-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1em;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      transition: all 0.25s ease;
+    }
+    .ws-btn:hover {
+      transform: scale(1.02);
+      background: #20bd5a;
+    }
+
+    /* Emojis flotantes */
+    .heart-particle {
+      position: fixed;
+      top: -30px;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear forwards;
+      z-index: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Querida Yuli 💜</h1>
+    
+    <!-- CONTADOR DE TIEMPO -->
+    <div class="timer-box">
+      <div class="timer-title">Llevamos juntos desde... ✨</div>
+      <div class="timer-digits" id="contador">Cargando tiempo...</div>
+    </div>
+
+    <!-- TUS FOTOS -->
+    <div class="gallery">
+      <div class="gallery-img-wrapper">
+        <img src="foto1.jpg" alt="Foto 1">
+      </div>
+      <div class="gallery-img-wrapper">
+        <img src="foto2.jpg" alt="Foto 2">
+      </div>
+    </div>
+
+    <!-- TU MENSAJE DEDICADO -->
+    <p class="message">
+Gracias por haberme dado la oportunidad de ser tu novio.
+
+Gracias por hacerme los días más felices, por hacerme sentir el niño más amado de todo el mundo, por aquellas noches juntos, en tu carro, en nuestro mirador, bailando, cuando tocas mi cabello, escuchándote reír, pidiéndome que te abrace y que no te suelte, jamás dejes de hacerlo.
+
+Sé que contigo, nunca nada me faltará.
+
+Te amo Koala 🐨
+    </p>
+
+    <!-- SECCIÓN DE CUPONES -->
+    <div class="interactive-container">
+      <div class="section-title">Elige 2 cupones gratis 🎟️✨</div>
+      <div class="section-subtitle">(Puedes seleccionar máximo 2 opciones)</div>
+      
+      <div class="coupon-list">
+        <label class="coupon-item">
+          <input type="checkbox" value="Masaje completo 💆‍♀️" onchange="limitarCupones(this)">
+          <div class="custom-checkbox"></div>
+          <span class="coupon-text">1. Cupón para un masaje completo</span>
+        </label>
+        <label class="coupon-item">
+          <input type="checkbox" value="Hacerte una cena 🍳" onchange="limitarCupones(this)">
+          <div class="custom-checkbox"></div>
+          <span class="coupon-text">2. Cupón para hacerte una cena</span>
+        </label>
+        <label class="coupon-item">
+          <input type="checkbox" value="Hacerte una Buldak 🍜" onchange="limitarCupones(this)">
+          <div class="custom-checkbox"></div>
+          <span class="coupon-text">3. Cupón para hacerte una Buldak</span>
+        </label>
+        <label class="coupon-item">
+          <input type="checkbox" value="Mimos por 1 hora 🫂" onchange="limitarCupones(this)">
+          <div class="custom-checkbox"></div>
+          <span class="coupon-text">4. Cupón para mimos por 1 hora</span>
+        </label>
+        <label class="coupon-item">
+          <input type="checkbox" value="Cumplirte un deseo ✨" onchange="limitarCupones(this)">
+          <div class="custom-checkbox"></div>
+          <span class="coupon-text">5. Cupón para cumplirte un deseo (el que quieras)</span>
+        </label>
+        <label class="coupon-item">
+          <input type="checkbox" value="Bañarnos juntos 🛁" onchange="limitarCupones(this)">
+          <div class="custom-checkbox"></div>
+          <span class="coupon-text">6. Cupón para bañarnos juntos</span>
+        </label>
+        <label class="coupon-item">
+          <input type="checkbox" value="Cantarte Montaña Rusa 🎤" onchange="limitarCupones(this)">
+          <div class="custom-checkbox"></div>
+          <span class="coupon-text">7. Cupón para cantarte Montaña Rusa</span>
+        </label>
+        <label class="coupon-item">
+          <input type="checkbox" value="Dormirnos juntos 2 horas 😴" onchange="limitarCupones(this)">
+          <div class="custom-checkbox"></div>
+          <span class="coupon-text">8. Cupón para dormirnos juntos 2 horas</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ENCUESTA PARA EL DOMINGO -->
+    <div class="interactive-container">
+      <div class="section-title">Por último, todo esto es solo para saber... <br>¿Qué te gustaría hacer el domingo? ✨</div>
+      
+      <button class="poll-btn" onclick="responder('Ir al cine a ver la Odisea 🍿')">
+        <span>1. Ir al cine a ver la Odisea</span> <span>🍿</span>
+      </button>
+      <button class="poll-btn" onclick="responder('Ir a un Escape Room 🔍')">
+        <span>2. Ir a un Escape Room</span> <span>🔍</span>
+      </button>
+      <button class="poll-btn" onclick="responder('Ir a cenar y ver película en casa 🍕🛋️')">
+        <span>3. Cenar y ver peli juntos</span> <span>🍕🛋️</span>
+      </button>
+      <button class="poll-btn" onclick="responder('Escaparnos a ver qué encontramos 🚗✨')">
+        <span>4. Escaparnos a la aventura</span> <span>🚗✨</span>
+      </button>
+
+      <div id="final-box" class="final-box">
+        <div class="final-message">
+          Gracias por avisarme, te veo el domingo, te amo ❤️
+        </div>
+        <a id="ws-link" class="ws-btn" href="#" target="_blank">
+          📲 Confirmármelo por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fecha de inicio: 1 de Agosto de 2026
+    const fechaInicio = new Date('2026-08-01T00:00:00');
+
+    function actualizarContador() {
+      const ahora = new Date();
+      const diferencia = ahora - fechaInicio;
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+      const segundos = Math.floor((diferencia / 1000) % 60);
+
+      document.getElementById('contador').innerHTML = 
+        `${dias}d : ${horas}h : ${minutos}m : ${segundos}s 💕`;
+    }
+
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+
+    // Lógica para limitar la selección a máximo 2 cupones
+    function limitarCupones(element) {
+      const seleccionados = document.querySelectorAll('.coupon-list input[type="checkbox"]:checked');
+      if (seleccionados.length > 2) {
+        element.checked = false;
+        alert("¡Solo puedes elegir 2 cupones amor! 💖");
+      }
+    }
+
+    // Lluvia fluida de Emojis
+    function crearEmoji() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-particle');
+      
+      const emojis = ['💜', '💖', '✨', '🐨', '🌸', '💫', '🎟️'];
+      heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 14 + 18) + 'px';
+      
+      const duracion = Math.random() * 3 + 3.5;
+      heart.style.animationDuration = duracion + 's';
+      
+      document.body.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), duracion * 1000);
+    }
+
+    setInterval(crearEmoji, 450);
+
+    function responder(opcion) {
+      // Obtener cupones elegidos
+      const cuponesElegidos = Array.from(document.querySelectorAll('.coupon-list input[type="checkbox"]:checked'))
+                                   .map(cb => cb.value);
+
+      let mensajeCupones = "";
+      if (cuponesElegidos.length > 0) {
+        mensajeCupones = ` Mis cupones elegidos son: ${cuponesElegidos.join(" y ")}.`;
+      }
+
+      document.getElementById('final-box').style.display = 'block';
+      
+      const numero = "528134505740";
+      const texto = encodeURIComponent(`¡Hola mi amor! 🥰 Para el domingo elijo: ${opcion}.${mensajeCupones}`);
+      document.getElementById('ws-link').href = `https://wa.me/${numero}?text=${texto}`;
+
+      for (let i = 0; i < 25; i++) {
+        setTimeout(crearEmoji, i * 40);
+      }
+    }
+  </script>
+
+</body>
+</html>
